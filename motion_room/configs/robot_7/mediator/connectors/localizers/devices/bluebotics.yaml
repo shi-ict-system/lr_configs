@@ -1,0 +1,4 @@
+# 블루보틱스 설정 (골격: 프로토콜 정보가 오면 항목 추가). type 이 bluebotics 일 때만 읽습니다.
+bluebotics:
+  host: ""
+  port: 0

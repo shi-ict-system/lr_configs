@@ -81,18 +81,62 @@ server_list:
     use: true
     ip: 127.0.0.1
     port: 22001
+    # 로봇별 override 가능 (예: 무선 음영 구역을 지나는 로봇은 응답 여유를 더 줌)
+    # request_timeout_ms: 1000
+    # connect_timeout_ms: 2000
 
   - id: [0,2]
     use: true
     ip: 127.0.0.1
     port: 22002
-    # 로봇별 override 가능
-    # 무선 음영 구역을 지나는 로봇 : 응답 여유를 더 줌
-    request_timeout_ms: 1000
-    connect_timeout_ms: 2000
 
   - id: [0,3]
     use: true
     ip: 127.0.0.1
     port: 22003
+
+  - id: [0,4]
+    use: true
+    ip: 127.0.0.1
+    port: 22004
+
+  - id: [0,5]
+    use: true
+    ip: 127.0.0.1
+    port: 22005
+
+  - id: [0,6]
+    use: true
+    ip: 127.0.0.1
+    port: 22006
+
+  - id: [0,7]
+    use: true
+    ip: 127.0.0.1
+    port: 22007
+
+  - id: [0,8]
+    use: true
+    ip: 127.0.0.1
+    port: 22008
+
+  - id: [0,9]
+    use: true
+    ip: 127.0.0.1
+    port: 22009
+
+  - id: [0,10]
+    use: true
+    ip: 127.0.0.1
+    port: 22010
+
+  - id: [0,11]
+    use: true
+    ip: 127.0.0.1
+    port: 22011
+
+  - id: [0,12]
+    use: true
+    ip: 127.0.0.1
+    port: 22012
 

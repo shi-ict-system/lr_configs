@@ -1,0 +1,40 @@
+# 위치 추정기 메인 설정. 어떤 장치를 쓸지 고르고, 공통 상태 머신 설정을 둡니다.
+# 장치별 설정은 각 장치 파일에 있으며, 고른 장치의 파일만 읽습니다.
+#   Factory::create("config/localizer.yaml")  /  Manager(true, "config/localizer.yaml")
+localizer:
+  # type: rovify                  # 0/none, 1/sigmatec, 2/rovify, 3/bluebotics, 4/sim
+  type: sim                  # 0/none, 1/sigmatec, 2/rovify, 3/bluebotics, 4/sim
+  diagnostic_capacity: 256
+
+  config_files:                 # 장치 설정 파일. 상대 경로는 이 파일이 있는 폴더 기준 (없으면 <장치>.yaml)
+    rovify: devices/rovify.yaml
+    sigmatec: devices/sigmatec.yaml
+    bluebotics: devices/bluebotics.yaml
+    sim: devices/sim.yaml
+
+  controller:                   # 공통 상태 머신 (모든 장치)
+    connect_timeout_ms: 10000
+    start_retry_interval_ms: 3000
+    localize_timeout_ms: 35000
+    stabilize_timeout_ms: 10000
+    lost_tolerance_ms: 500
+    reinitialize_after_reconnect: true
+    auto_recover_from_position_lost: false
+
+
+    # initial_request:            # 연결되면 자동 초기화 (없으면 initialize() 를 기다림)
+    #   map: "loadrunner_map"     # 로비파이: 맵 이름/경로, 시그마텍: 숫자 MapId
+    #   pose: { x: 4.0, y: 3.6, theta_deg: 90 }
+
+
+      
+    stability:
+      settle_time_ms: 1000
+      min_pose_rate_hz: 5
+      max_pose_gap_ms: 500
+      max_linear_speed_mps: 2.0
+      max_angular_speed_radps: 2.0
+      jump_margin_m: 0.2
+      jump_margin_deg: 11.5
+      min_quality: 0.0          # 0..1, 0 = 검사 안 함
+      low_quality_frames: 15

@@ -1,0 +1,8 @@
+# 로비파이 (agent_drive_slam_only, ZMQ) 설정. localizer.yaml 의 type 이 rovify 일 때만 읽습니다.
+rovify:
+  slam_endpoint: tcp://127.0.0.1:5556   # slam_only 의 PUB (우리가 SUB 로 연결)
+  bind_endpoint: tcp://*:5560           # 우리 PUB (slam_only 가 연결)
+  receive_events: true
+  receive_health: false
+  vel_rate_hz: 100
+  odometry_max_age_ms: 100              # 이보다 오래된 오도메트리는 vel 로 보내지 않음

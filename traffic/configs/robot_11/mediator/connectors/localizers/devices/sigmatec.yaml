@@ -1,0 +1,12 @@
+# 시그마텍 SlamLoc (TCP) 설정. localizer.yaml 의 type 이 sigmatec 일 때만 읽습니다.
+sigmatec:
+  host: 127.0.0.1
+  port: 5050
+  min_quality_percent: 80       # 이 품질(%) 이상만 정상 pose (매뉴얼: <80 정지 권고)
+  seek_radius_m: 2.0            # Locate 탐색 반경 (힌트 위치가 있을 때)
+  seek_delta_theta_deg: 90      # Locate 탐색 각도 범위 (매뉴얼 권장 90)
+  connect_timeout_ms: 2000
+  reconnect_interval_ms: 2000
+  alive_interval_ms: 1000       # 3 s 안에 패킷을 보내야 함
+  online_timeout_ms: 3000       # 연결 후 Online_RSP 대기
+  rx_timeout_ms: 6000           # 이 시간 동안 수신이 없으면 끊고 재연결 (0 = 끔)
