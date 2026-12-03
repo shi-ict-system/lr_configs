@@ -1,0 +1,8 @@
+# 시뮬레이션 (장치 없음) 설정. localizer.yaml 의 type 이 sim 일 때만 읽습니다.
+# 공통 상태 머신(연결 → 초기화 → 안정 → 정상)이 실장치와 똑같이 돕니다. pose 는 오도메트리 적분값입니다.
+sim:
+  pose_rate_hz: 50              # Tracking 중 pose 주기 (안정 판정은 5 Hz 이상 필요)
+  localize_delay_ms: 3000        # 초기화 명령 → 결과까지
+  quality: 1.0                  # pose 품질 0..1 (음수면 품질 없음)
+  start_pose: { x: 0.0, y: 0.0, theta_deg: 0 }   # 위치 힌트 없이 처음 초기화할 때의 위치  // 삭제해야 할 듯.
+  fail_localize: false          # 시험용: true 면 초기화가 항상 실패 (InitializationError 흐름 확인)

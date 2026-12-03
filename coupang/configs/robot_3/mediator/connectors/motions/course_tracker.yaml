@@ -1,5 +1,5 @@
 node_bound:
-  minimum: 0.020 # m
+  minimum: 0.030 # m
   maximum: 0.150 # m
   parity:  0.005 # m
 

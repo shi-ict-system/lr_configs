@@ -4,7 +4,7 @@ connector_lists:
 - name: gui
   use: false
 - name: joystick
-  use: true
+  use: false
 - name: motions
   use: true
 - name: localizers
@@ -17,4 +17,5 @@ connector_lists:
   use: false
 - name: power_system
   use: true
-
+- name: pio
+  use: true
