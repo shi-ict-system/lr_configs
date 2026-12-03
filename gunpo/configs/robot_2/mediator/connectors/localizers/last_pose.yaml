@@ -1,6 +1,0 @@
-map: building_4_sector_3
-pose: [2.5730774336089151, 12.000942652233405, 179.95417721734816]
-update_conditions:
-  - distance: 0.5
-    angle: 10
-    last_move_elapse: 3
