@@ -1,5 +1,5 @@
-map: building_4_sector_3
-pose: [22.0037683229687, 15.98790005237433, -179.56688170077558]
+map: 22building_4_sector_3
+pose: [6.1808167176530856e-310, 2.2727019708697341e-322, 1.8117387232998511e-320]
 update_conditions:
   - distance: 0.5
     angle: 10
