@@ -1,0 +1,38 @@
+# 8BitDo Ultimate 2 — 블루투스 모드 (기존 joysticks Type::Brand::ultimate2 = 2). 축은 sn30pro 와 같음
+# 2.4GHz 모드는 xpad 드라이버로 Xbox 패드처럼 보이므로 ultimate2_24g.yaml 을 씀 (USB ID 로 구분)
+# 실제 장치 확인 (2026-12-07): 버튼 0~11, 축 0~7 일치. 12~17 (home, 스틱 누름, l4/r4) 은 신호를 아직 확인하지 못함
+profile:
+  name: ultimate2_bt
+  description: 8BitDo Ultimate 2 wireless controller (Bluetooth)
+  match:
+    names: ["8BitDo Ultimate 2 Wireless"]  # 2.4GHz 이름("... Wireless Controller")도 포함하므로 ids 가 우선
+    ids: ["2dc8:6012"]                     # 블루투스 (실제 장치 확인)
+  deadzone: 0.05
+  axes:
+    0: left_x
+    1: { to: left_y, invert: true }
+    2: right_x
+    3: { to: right_y, invert: true }
+    4: { to: right_trigger, range: trigger }
+    5: { to: left_trigger, range: trigger }
+    6: { to: dpad_x, negative: dpad_left, positive: dpad_right }
+    7: { to: dpad_y, invert: true, negative: dpad_down, positive: dpad_up }
+  buttons:
+    0: a
+    1: b
+    2: pr
+    3: x
+    4: y
+    5: pl
+    6: lb
+    7: rb
+    8: lt
+    9: rt
+    10: select
+    11: start
+    12: home
+    13: left_stick
+    14: right_stick
+    15: none
+    16: l4
+    17: r4

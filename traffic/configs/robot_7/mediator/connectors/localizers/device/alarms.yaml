@@ -1,0 +1,73 @@
+# 위치 추정기 supervisor 알람 (drone::connectors::localizers::device::Supervisor)
+#
+#   keyword = 원인의 영문 이름
+#     활성 에러        : LinkDown, InitializationError, PositionLost, Relocalizing, Degraded
+#     위치 사용 불가 상태 : Disconnected, Connecting, Uninitialized, Initializing
+#
+#   level : info 알림 / warn 최대 속도 제한 / error 자동 운행 정지
+#   clear : auto 원인이 사라지면 해제 / reset 원인 해소 + reset 버튼 (생략 시 error → reset, 그 밖 → auto)
+list:
+- id: [100020, 100001]
+  keyword: Disconnected
+  level: error
+  clear: auto
+  timeout: 0
+  content: 위치 추정기 연결 안 됨
+
+- id: [100020, 100002]
+  keyword: Connecting
+  level: error
+  clear: auto
+  timeout: 0
+  content: 위치 추정기 연결 중
+
+- id: [100020, 100003]
+  keyword: Uninitialized
+  level: error
+  clear: auto
+  timeout: 0
+  content: 위치 초기화 필요
+
+- id: [100020, 100004]
+  keyword: Initializing
+  level: error
+  clear: auto
+  timeout: 0
+  content: 위치 초기화 중
+
+- id: [100020, 200001]
+  keyword: LinkDown
+  level: error
+  clear: auto
+  timeout: 0
+  content: 위치 추정기 연결 끊김 (재연결 시도 중)
+
+- id: [100020, 200002]
+  keyword: InitializationError
+  level: error
+  clear: auto
+  timeout: 0
+  content: 위치 초기화 실패. 위치 재초기화 후 리셋 필요
+
+- id: [100020, 200003]
+  keyword: PositionLost
+  level: error
+  clear: auto
+  timeout: 0
+  content: 위치 추정 실패. 위치 재초기화 후 리셋 필요
+
+# 관리자가 요청한 재초기화가 진행 중 (pose 사용 불가). 완료되면 자동 해제 → error 이지만 clear: auto
+- id: [100020, 200004]
+  keyword: Relocalizing
+  level: error
+  clear: auto
+  timeout: 0
+  content: 위치 재초기화 중
+
+# Normal 이지만 추정 저하 (lost_tolerance 를 넘기면 PositionLost). pose 는 사용 가능 → 감속
+- id: [100020, 300001]
+  keyword: Degraded
+  level: warn
+  clear: auto
+  timeout: 0
+  content: 위치 추정 품질 저하. 최대 속도 제한

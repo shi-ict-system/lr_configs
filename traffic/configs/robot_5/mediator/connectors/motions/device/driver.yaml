@@ -1,0 +1,62 @@
+# robot_1 : addon configs/wheels_new/wheels.yaml 을 복사. 바꾼 곳은 [robot_1] 주석
+# wheels_new 메인 설정 (Factory::create 에 넘기는 파일)
+# 휠 그룹 상태 머신, 버스, 축만 씁니다. 드라이브 공통 설정은 장치 설정 파일(<드라이버>.yaml)에 씁니다.
+# 시간 항목은 모두 _ms (밀리초). 없는 항목은 기본값.
+# 장치 없이 실행: Factory::create(path, false) → 모든 CAN 버스를 Leadshine 시뮬레이터로 바꿈.
+
+wheels:
+  # [addon 업데이트] 진단 큐 삭제로 항목 없어짐
+  # diagnostic_capacity: 256       # 진단 큐 상한 (넘치면 오래된 것부터 버림)
+
+  # 장치 설정 파일. 없으면 이 파일 옆의 <드라이버>.yaml. 상대 경로는 이 파일이 있는 폴더 기준
+  config_files:
+    leadshine: ./vendors/leadshine.yaml
+    sim: ./vendors/sim.yaml
+
+  # ── 휠 그룹 상태 머신 (제조사 무관) ──
+  controller:
+    cycle_ms: 5                    # 제어 주기
+    command_timeout_ms: 300        # 이 시간 동안 setVelocity 가 없으면 정지 (0 = 끔)
+    brake_release_delay_ms: 300    # 브레이크 해제 후 출발까지 대기
+    brake_engage_delay_ms: 200     # 브레이크 체결 후 서보 off 까지 대기 (brake: master_output 일 때)
+    move_threshold_rps: 0.0001     # |명령| 이 이보다 크면 이동 명령 (바퀴 rev/s)
+    standstill_rps: 0.02           # |측정 속도| 가 이보다 작으면 정지 (바퀴 rev/s)
+    standstill_time_ms: 100        # 정지가 이만큼 이어지면 정지 확인 → 브레이크
+    stop_timeout_ms: 3000          # 정지 확인 최대 대기
+    feedback_max_age_ms: 200
+    auto_recover: false            # true: 비상정지 복귀 후 clearFault() 없이 Ready (권장하지 않음)
+
+  # ── 버스: 전송만 바꾸면 위 계층은 그대로 ──
+  buses:
+    - name: can0
+      transport: socketcan         # socketcan | sim_leadshine
+      interface: can0              # socketcan: sudo scripts/wheels_new/setup_socketcan.sh 로 1Mbps up
+      reopen_interval_ms: 1000     # 전송이 없거나 끊기면 이 간격으로 다시 염
+      sync_period_ms: 0            # leadshine tpdo_mode: sync 를 쓸 때만 (예: 5)
+
+  # ── 축: 슬레이브 추가/제거는 여기 (use: false 로 끔) ──
+  axes:
+    - name: left
+      use: true
+      bus: can0
+      driver: leadshine            # leadshine | sim (통신 없는 모의)
+      node_id: 1                   # CANopen node id (드라이브 설정)
+      # [robot_1] 기존 motions/devices/leadshine/config.yaml 의 mechanical.gear_ratio = 19
+      # gear_ratio: 20
+      gear_ratio: 19               # 모터 회전 / 바퀴 회전
+      direction: ccw               # cw | ccw (ccw = 방향 반전, 소프트웨어 처리)
+      timeouts:
+        connect_timeout_ms: 3000
+        enable_timeout_ms: 1000
+        fault_reset_timeout_ms: 1000
+      # config_file: leadshine_left.yaml   # (선택) 이 축만 다른 장치 설정 파일
+
+    - name: right
+      use: true
+      bus: can0
+      driver: leadshine
+      node_id: 2
+      # [robot_1] 기존 motions/devices/leadshine/config.yaml 의 mechanical.gear_ratio = 19
+      # gear_ratio: 20
+      gear_ratio: 19               # 모터 회전 / 바퀴 회전
+      direction: cw

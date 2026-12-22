@@ -1,0 +1,30 @@
+# Xbox 유선 / xpad 드라이버 (기존 joysticks Type::Brand::xbox_wire = 3)
+# xpad 의 버튼 순서: ... 6 select, 7 start, 8 home(guide), 9 왼쪽 스틱, 10 오른쪽 스틱
+profile:
+  name: xbox_wire
+  description: Xbox 360 / One wired controller (xpad)
+  match:
+    names: ["X-Box 360", "X-Box One", "Xbox 360"]
+    ids: ["045e:028e"]                     # Xbox 360 유선
+  deadzone: 0.05
+  axes:
+    0: left_x
+    1: { to: left_y, invert: true }
+    2: { to: left_trigger, range: trigger, positive: lt }
+    3: right_x
+    4: { to: right_y, invert: true }
+    5: { to: right_trigger, range: trigger, positive: rt }
+    6: { to: dpad_x, negative: dpad_left, positive: dpad_right }
+    7: { to: dpad_y, invert: true, negative: dpad_down, positive: dpad_up }
+  buttons:
+    0: a
+    1: b
+    2: x
+    3: y
+    4: lb
+    5: rb
+    6: select
+    7: start
+    8: home
+    9: left_stick
+    10: right_stick
