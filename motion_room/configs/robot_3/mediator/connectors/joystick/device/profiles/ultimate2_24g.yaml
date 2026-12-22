@@ -1,0 +1,31 @@
+# 8BitDo Ultimate 2 — 2.4GHz 수신기 모드
+# 수신기가 xpad 드라이버로 Xbox 패드처럼 동작하므로 키맵은 xbox_wire 와 같음 (버튼 11개)
+# 실제 장치 확인 (2026-12-07): 이름 '8BitDo Ultimate 2 Wireless Controller', 2dc8:310b, 축 8 / 버튼 11
+profile:
+  name: ultimate2_24g
+  description: 8BitDo Ultimate 2 wireless controller (2.4GHz dongle, xpad)
+  match:
+    names: ["8BitDo Ultimate 2 Wireless Controller"]
+    ids: ["2dc8:310b"]                     # 2.4GHz 수신기 (실제 장치 확인)
+  deadzone: 0.05
+  axes:
+    0: left_x
+    1: { to: left_y, invert: true }
+    2: { to: left_trigger, range: trigger, positive: lt }
+    3: right_x
+    4: { to: right_y, invert: true }
+    5: { to: right_trigger, range: trigger, positive: rt }
+    6: { to: dpad_x, negative: dpad_left, positive: dpad_right }
+    7: { to: dpad_y, invert: true, negative: dpad_down, positive: dpad_up }
+  buttons:
+    0: a
+    1: b
+    2: x
+    3: y
+    4: lb
+    5: rb
+    6: select
+    7: start
+    8: home
+    9: left_stick
+    10: right_stick

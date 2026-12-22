@@ -1,0 +1,29 @@
+# Xbox 무선 (기존 joysticks Type::Brand::xbox = 0)
+# 버튼 8~10 순서가 유선(xbox_wire)과 다릅니다: 8 = 왼쪽 스틱 누름, 10 = 홈.
+profile:
+  name: xbox_wireless
+  description: Xbox wireless controller (Bluetooth)
+  match:
+    names: ["Xbox Wireless Controller"]   # 확인 필요: t_joystick_new_probe 로 실제 이름 확인
+  deadzone: 0.05
+  axes:
+    0: left_x
+    1: { to: left_y, invert: true }
+    2: { to: left_trigger, range: trigger, positive: lt }
+    3: right_x
+    4: { to: right_y, invert: true }
+    5: { to: right_trigger, range: trigger, positive: rt }
+    6: { to: dpad_x, negative: dpad_left, positive: dpad_right }
+    7: { to: dpad_y, invert: true, negative: dpad_down, positive: dpad_up }
+  buttons:
+    0: a
+    1: b
+    2: x
+    3: y
+    4: lb
+    5: rb
+    6: select
+    7: start
+    8: left_stick
+    9: right_stick
+    10: home

@@ -1,0 +1,14 @@
+# 새 프로파일 뼈대 ('_' 로 시작하는 파일은 읽지 않음). 복사해서 <이름>.yaml 로 저장 후 고치십시오.
+# 실제 장치의 이름·ID·번호는 t_joystick_new_probe 가 보여 주고, 이 뼈대도 출력해 줍니다.
+profile:
+  name: my_pad                             # 파일 이름과 같게 두는 것을 권장 (다른 프로파일과 겹치면 시작 시 오류)
+  description: ""
+  match:
+    names: ["My Pad"]                      # JSIOCGNAME 부분 일치, 대소문자 무시
+    ids: []                                # "vvvv:pppp" (이름보다 우선)
+  deadzone: 0.05
+  axes:
+    0: left_x
+    1: { to: left_y, invert: true }
+  buttons:
+    0: a

@@ -1,0 +1,34 @@
+# Leadshine iSV2-CAN 장치 설정 (모든 Leadshine 축 공통). 읽는 곳: LeadshineSettings::load (leadshine_settings.cpp)
+# node_id 는 메인 파일(wheels.yaml)의 축 항목에 씁니다. 시간 항목은 모두 _ms (밀리초). 없는 항목은 기본값.
+
+leadshine:
+  counts_per_revolution: 10000   # 6092:01 (펄스/모터 회전)
+  acceleration_rps2: 100         # 모터 rev/s^2 (기존 코드 1e6 pulse/s^2 와 같음)
+  deceleration_rps2: 100
+  quick_stop_decel_rps2: 200
+
+  supervision: heartbeat         # heartbeat | node_guarding | none
+  heartbeat_period_ms: 100       # 드라이브가 보낼 주기 (0x1017)
+  heartbeat_timeout_ms: 350      # 이 시간 동안 heartbeat 가 없으면 끊김
+  # guard_time_ms: 100           # node_guarding 일 때
+  # life_time_factor: 3
+
+  sdo_timeout_ms: 100
+  sdo_retries: 2
+  boot_retry_interval_ms: 1000   # boot-up 이 없을 때 NMT reset 을 다시 보내는 간격
+
+  tpdo_mode: timer               # timer | sync (sync 면 wheels.yaml 버스의 sync_period_ms 필요)
+  feedback_period_ms: 10         # 위치·속도·토크 TPDO 주기
+  status_period_ms: 20           # 상태 TPDO 주기 (값이 바뀌면 바로도 보냄)
+  feedback_timeout_ms: 300       # 운전 중 TPDO 가 이만큼 없으면 끊김
+
+  brake: drive                   # drive (DO=BRK-OFF, 서보에 연동) | master_output (60FE) | none
+  brake_output: 1                # master_output: SO 번호
+  brake_release_high: true
+
+  parameters:                    # 설정 끝에 쓰는 드라이브 파라미터 (기존 hard_driver 값)
+    - { index: 0x2002, sub: 0, value: 2,    size: 4 }
+    - { index: 0x2003, sub: 0, value: 72,   size: 4 }
+    - { index: 0x2004, sub: 0, value: 2400, size: 4 }
+#    - { index: 0x2312, sub: 0, value: 10,   size: 2 }   # Pr3.12 가속 시간
+#    - { index: 0x2313, sub: 0, value: 10,   size: 2 }   # Pr3.13 감속 시간

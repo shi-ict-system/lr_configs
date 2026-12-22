@@ -1,5 +1,5 @@
 list:
-- id: [100015, 100001]
+- id: [100018, 100001]
   keyword: docking_to_charger
   level: info
   timeout: 5
@@ -10,7 +10,7 @@ list:
     chinese: 自动充电已开始。
     spanish: La carga automática ha comenzado.
 
-- id: [100015, 100002]
+- id: [100018, 100002]
   keyword: fully_charged
   level: info
   timeout: 5
@@ -21,7 +21,7 @@ list:
     chinese: 电池已充满。
     spanish: La batería está completamente cargada.
 
-- id: [100015, 100003]
+- id: [100018, 100003]
   keyword: undocking_from_charger_start
   level: info
   timeout: 5
@@ -32,7 +32,7 @@ list:
     chinese: 
     spanish:
 
-- id: [100015, 100004]
+- id: [100018, 100004]
   keyword: undocking_from_charger_end
   level: info
   timeout: 5
@@ -44,7 +44,7 @@ list:
     spanish: La carga automática ha sido cancelada.
 
 
-- id: [100015, 200001]
+- id: [100018, 200001]
   keyword: remaining_capacity_warn
   level: warn
   timeout: 0
@@ -57,7 +57,7 @@ list:
 
 
 
-- id: [100015, 300001]
+- id: [100018, 300001]
   keyword: remaining_capacity_error
   level: error
   timeout: 0
@@ -70,7 +70,7 @@ list:
 
 
 
-- id: [100015, 400001]
+- id: [100018, 400001]
   keyword: remaining_capacity_critical
   level: critical
   timeout: 0

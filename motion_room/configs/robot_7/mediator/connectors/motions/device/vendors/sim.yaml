@@ -1,0 +1,5 @@
+# 모의 드라이버 장치 설정 (driver: sim 인 축). 읽는 곳: SimSettings::load (sim_settings.cpp)
+
+sim:
+  acceleration_rps2: 50          # 모터 rev/s^2
+  separate_brake: false          # true: 브레이크를 따로 다루는 드라이브 흉내

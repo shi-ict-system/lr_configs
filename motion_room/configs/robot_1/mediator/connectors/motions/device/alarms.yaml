@@ -1,0 +1,88 @@
+# 휠 supervisor 알람 (drone::connectors::motions::device::Supervisor)
+#
+#   keyword = 원인의 영문 이름
+#     활성 에러        : TransportBroken, SlaveLost, ConfigureFailed, DriveFault, CommandTimeout,
+#                        BusOff / BusPassive (BusStateChanged), WheelFault / WheelFaultClearRequired (WheelStateChanged)
+#     휠 사용 불가 상태 : Stopped, Initializing
+#
+#   level : info 알림 / warn 최대 속도 제한 / error 자동 운행 정지
+#   clear : auto 원인이 사라지면 해제 / reset 원인 해소 + reset 버튼 (생략 시 error → reset, 그 밖 → auto)
+list:
+- id: [100021, 100001]
+  keyword: Stopped
+  level: error
+  clear: auto #reset
+  timeout: 0
+  content: 휠 제어 정지
+
+- id: [100021, 100002]
+  keyword: Initializing
+  level: error
+  clear: auto #reset
+  timeout: 0
+  content: 휠 축 연결 · 설정 중
+
+- id: [100021, 200001]
+  keyword: TransportBroken
+  level: error
+  clear: auto #reset
+  timeout: 0
+  content: 휠 통신(CAN) 끊김
+
+- id: [100021, 200002]
+  keyword: BusOff
+  level: error
+  clear: auto #reset
+  timeout: 0
+  content: CAN bus-off
+
+- id: [100021, 200003]
+  keyword: SlaveLost
+  level: error
+  clear: auto #reset
+  timeout: 0
+  content: 휠 드라이브 응답 없음
+
+- id: [100021, 200004]
+  keyword: ConfigureFailed
+  level: error
+  clear: auto #reset
+  timeout: 0
+  content: 휠 드라이브 설정 실패
+
+- id: [100021, 200005]
+  keyword: DriveFault
+  level: error
+  clear: auto #reset
+  timeout: 0
+  content: 휠 드라이브 알람
+
+# 휠 드라이버가 Fault 를 래치함 (clear_fault 전까지 유지). 리셋 상승 에지에 supervisor 가 clear_fault() 요청 → Ready 가 되면 사라짐. supervisor 에서 다시 래치하면 리셋을 두 번 눌러야 하므로 auto
+- id: [100021, 200006]
+  keyword: WheelFault
+  level: error
+  clear: auto
+  timeout: 0
+  content: 휠 Fault (안전 정지). 리셋 버튼으로 해제
+
+# 축은 모두 회복되고 clear_fault() 만 남은 상태. 위와 같은 이유로 auto
+- id: [100021, 200007]
+  keyword: WheelFaultClearRequired
+  level: error
+  clear: auto
+  timeout: 0
+  content: 휠 축 회복됨. 리셋 버튼으로 해제
+
+- id: [100021, 300001]
+  keyword: BusPassive
+  level: warn
+  clear: auto
+  timeout: 0
+  content: CAN error passive (통신 품질 저하)
+
+- id: [100021, 300002]
+  keyword: CommandTimeout
+  level: warn
+  clear: auto
+  timeout: 0
+  content: 주행 명령 끊김으로 정지

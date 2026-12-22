@@ -1,0 +1,74 @@
+list:
+- id: [100015, 100001]
+  keyword: DeviceOpened
+  level: info
+  timeout: 5
+  content: 장치 열림
+
+- id: [100015, 100002]
+  keyword: DeviceClosed
+  level: info
+  timeout: 5
+  content: 장치 닫힘
+
+- id: [100015, 100003]
+  keyword: OpenFailed
+  level: info
+  timeout: 5
+  content: 연결 실패
+
+- id: [100015, 100004]
+  keyword: DeviceLost
+  level: info
+  timeout: 5
+  content: 장치 사라짐
+
+- id: [100015, 100005]
+  keyword: ReadFailed
+  level: info
+  timeout: 5
+  content: 읽기 실패
+
+- id: [100015, 100006]
+  keyword: ProfileSelected
+  level: info
+  timeout: 5
+  content: 장치 프로파일 선택 완료
+
+- id: [100015, 100007]
+  keyword: ProfileNotMatched
+  level: info
+  timeout: 5
+  content:
+
+- id: [100015, 100008]
+  keyword: ProfileFallback
+  level: info
+  timeout: 5
+  content: 
+
+- id: [100015, 100009]
+  keyword: ProfileMismatch
+  level: info
+  timeout: 5
+  content: 
+
+- id: [100015, 100010]
+  keyword: UnmappedInput
+  level: info
+  timeout: 5
+  content: 
+
+- id: [100015, 100011]
+  keyword: JoystickStateChanged
+  level: info
+  timeout: 5
+  content: 
+
+- id: [100015, 100012]
+  keyword: EventsDropped
+  level: info
+  timeout: 5
+  content: 
+
+
